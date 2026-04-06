@@ -7,7 +7,6 @@
     android:background="#F0F0F0"
     tools:context=".MainActivity">
 
-    <!-- Header biru -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -32,7 +31,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Card form putih -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -40,7 +38,6 @@
                 android:background="@drawable/card_white"
                 android:padding="16dp">
 
-                <!-- NAMA LENGKAP -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -63,7 +60,6 @@
                     android:textSize="14sp"
                     android:layout_marginBottom="14dp" />
 
-                <!-- JENIS KELAMIN -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -72,10 +68,6 @@
                     android:textColor="#333333"
                     android:layout_marginBottom="6dp" />
 
-                <!--
-                    LinearLayout horizontal sebagai wrapper RadioGroup
-                    Ini adalah layout ke-2 (horizontal) sesuai spesifikasi tugas
-                -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -123,7 +115,6 @@
 
                 </LinearLayout>
 
-                <!-- HOBI -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -157,7 +148,6 @@
                     android:buttonTint="#1565C0"
                     android:layout_marginBottom="14dp" />
 
-                <!-- TOMBOL TAMPILKAN -->
                 <Button
                     android:id="@+id/btnTampilkan"
                     android:layout_width="match_parent"
@@ -173,7 +163,6 @@
                     android:stateListAnimator="@null"
                     android:layout_marginBottom="12dp" />
 
-                <!-- AREA HASIL — dashed border, selalu tampil -->
                 <TextView
                     android:id="@+id/tvHasil"
                     android:layout_width="match_parent"
@@ -183,8 +172,7 @@
                     android:textSize="13sp"
                     android:textColor="#BBBBBB"
                     android:padding="12dp"
-                    android:background="@drawable/dashed_border"
-                    android:fontFamily="monospace" />
+                    android:background="@drawable/dashed_border" />
 
             </LinearLayout>
 

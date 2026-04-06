@@ -4,6 +4,10 @@ import android.graphics.Color
 import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import android.graphics.Typeface
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.StyleSpan
 
 class MainActivity : AppCompatActivity() {
 
@@ -40,7 +44,6 @@ class MainActivity : AppCompatActivity() {
         val nama = etNama.text.toString().trim()
         var isValid = true
 
-        // Validasi: nama tidak boleh kosong
         if (nama.isEmpty()) {
             etNama.error = "Nama tidak boleh kosong!"
             etNama.requestFocus()
@@ -49,35 +52,41 @@ class MainActivity : AppCompatActivity() {
             etNama.error = null
         }
 
-        // Validasi: jenis kelamin harus dipilih
         if (rgJenisKelamin.checkedRadioButtonId == -1) {
             Toast.makeText(this, "Nama tidak boleh kosong!", Toast.LENGTH_SHORT).show()
             isValid = false
         }
 
         if (!isValid) {
-            // Reset tampilan hasil ke hint
             tvHasil.text = "Hasil akan muncul di sini..."
             tvHasil.setTextColor(Color.parseColor("#BBBBBB"))
             return
         }
 
-        // Ambil jenis kelamin
         val jenisKelamin = when (rgJenisKelamin.checkedRadioButtonId) {
             R.id.rbLakiLaki  -> "Laki-laki"
             R.id.rbPerempuan -> "Perempuan"
             else             -> "-"
         }
 
-        // Ambil hobi
         val hobiList = mutableListOf<String>()
         if (cbMembaca.isChecked)  hobiList.add("Membaca")
         if (cbCoding.isChecked)   hobiList.add("Coding")
         if (cbOlahraga.isChecked) hobiList.add("Olahraga")
         val hobi = if (hobiList.isEmpty()) "Tidak ada" else hobiList.joinToString(", ")
 
-        // Tampilkan hasil dengan warna gelap
-        tvHasil.text = "Nama    : $nama\nKelamin : $jenisKelamin\nHobi    : $hobi"
-        tvHasil.setTextColor(Color.parseColor("#222222"))
+        val teks = "Nama    : $nama\nKelamin : $jenisKelamin\nHobi    : $hobi"
+        val spannable = SpannableString(teks)
+
+        spannable.setSpan(StyleSpan(Typeface.BOLD), 0, 8, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+
+        val kelamStart = teks.indexOf("Kelamin")
+        spannable.setSpan(StyleSpan(Typeface.BOLD), kelamStart, kelamStart + 8, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+
+        val hobiStart = teks.indexOf("Hobi")
+        spannable.setSpan(StyleSpan(Typeface.BOLD), hobiStart, hobiStart + 4, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+
+        tvHasil.text = spannable
+        tvHasil.setTextColor(Color.parseColor("#1565C0"))
     }
 }
